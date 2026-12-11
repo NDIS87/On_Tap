@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Ôn tập & Kiểm tra HK1 – Lớp 6</title>
+<meta name="claude:search" content="Ứng dụng ôn tập và làm bài kiểm tra học kỳ 1 lớp 6 gồm bốn môn: Tin học, Lịch sử – Địa lí, Công nghệ, Tiếng Anh. Có chế độ ôn tập từng câu, chế độ kiểm tra đếm ngược thời gian, giải thích đáp án đúng và sai. Chạy được trên điện thoại và máy tính.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef2f8;--card:#fff;--ink:#1c2340;--mute:#5b6485;--line:#d9e0ee;--ok:#12805c;--okbg:#e2f5ec;--bad:#c2372f;--badbg:#fdeceb;--c:#2d5be3;--cl:#e4ecff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12162b;--card:#1b2140;--ink:#e8ecff;--mute:#9aa4cc;--line:#2c3562;--ok:#4cd6a0;--okbg:#14382d;--bad:#ff8a82;--badbg:#401c1c;--cl:#22305f}}
+:root[data-theme="dark"]{--bg:#12162b;--card:#1b2140;--ink:#e8ecff;--mute:#9aa4cc;--line:#2c3562;--ok:#4cd6a0;--okbg:#14382d;--bad:#ff8a82;--badbg:#401c1c;--cl:#22305f}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background-color:var(--bg)}
+.wrap{max-width:820px;margin:0 auto;padding:0 12px 80px}
+header{padding:14px 4px 6px}header h1{font-size:1.25rem;margin:0}header p{margin:2px 0 0;color:var(--mute);font-size:.88rem}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding:8px 0}
+.tabs button{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:8px 2px;font:600 .82rem "Be Vietnam Pro",sans-serif;cursor:pointer;line-height:1.25}
+.tabs button .ic{display:block;font-size:1.2rem}
+.tabs button.on{border-color:var(--c);background:var(--c);color:#fff}
+.seg{display:flex;gap:6px;margin:6px 0 10px}.seg button{flex:1;padding:10px;border-radius:10px;border:2px solid var(--c);background:transparent;color:var(--c);font:600 .95rem "Be Vietnam Pro",sans-serif;cursor:pointer}
+.seg button.on{background:var(--c);color:#fff}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;-webkit-overflow-scrolling:touch}
+.chips button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 12px;font:500 .83rem "Be Vietnam Pro",sans-serif;cursor:pointer;white-space:nowrap}
+.chips button.on{background:var(--cl);border-color:var(--c);color:var(--c);font-weight:700}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:0 0 12px}
+.q{font-weight:600;margin:0 0 10px}.q small{color:var(--c);font-weight:700;margin-right:4px}
+.opt{display:flex;gap:8px;width:100%;text-align:left;border:2px solid var(--line);background:transparent;color:var(--ink);border-radius:10px;padding:9px 10px;margin:0 0 7px;font:inherit;cursor:pointer}
+.opt b{flex:none;color:var(--c)}.opt:hover{border-color:var(--c)}
+.opt.sel{border-color:var(--c);background:var(--cl)}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}.opt.no{border-color:var(--bad);background:var(--badbg)}
+.opt:disabled{cursor:default;color:var(--ink)}
+.fb{border-radius:10px;padding:10px 12px;margin-top:8px;font-size:.93rem}
+.fb.ok{background:var(--okbg);border-left:5px solid var(--ok)}.fb.no{background:var(--badbg);border-left:5px solid var(--bad)}.fb.nt{background:var(--cl);border-left:5px solid var(--c)}
+.fb p{margin:3px 0}
+.st{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:start;padding:8px 0;border-top:1px dashed var(--line)}
+.st .yn{display:flex;gap:6px}.st .yn button{min-width:54px;border:2px solid var(--line);background:transparent;color:var(--ink);border-radius:8px;padding:6px 8px;font:600 .85rem "Be Vietnam Pro",sans-serif;cursor:pointer}
+.st .yn button.sel{border-color:var(--c);background:var(--cl)}.st .yn button.ok{border-color:var(--ok);background:var(--okbg)}.st .yn button.no{border-color:var(--bad);background:var(--badbg)}
+.st .fb{grid-column:1/-1;margin-top:0}
+input[type=text],textarea,input[type=number]{width:100%;border:2px solid var(--line);border-radius:10px;padding:9px 10px;font:inherit;background:var(--card);color:var(--ink)}
+textarea{min-height:80px}
+.btn{border:0;background:var(--c);color:#fff;border-radius:10px;padding:9px 14px;font:600 .92rem "Be Vietnam Pro",sans-serif;cursor:pointer;margin-top:8px}
+.btn.alt{background:transparent;color:var(--c);border:2px solid var(--c)}
+.start{text-align:center;padding:22px 14px}.start h2{margin:0 0 6px}.start ul{text-align:left;max-width:420px;margin:10px auto;color:var(--mute);padding-left:20px}
+.bar{position:sticky;top:calc(env(safe-area-inset-top,0px) + 66px);z-index:4;display:flex;align-items:center;gap:10px;background:var(--card);border:2px solid var(--c);border-radius:12px;padding:8px 12px;margin-bottom:10px}
+.bar .tm{font:700 1.3rem "Be Vietnam Pro",sans-serif;font-variant-numeric:tabular-nums;color:var(--c)}.bar.low .tm{color:var(--bad);animation:bl 1s steps(2) infinite}
+@keyframes bl{50%{opacity:.45}}@media (prefers-reduced-motion:reduce){.bar.low .tm{animation:none}}
+.bar .sp{flex:1;font-size:.85rem;color:var(--mute)}.bar .btn{margin:0}
+.score{text-align:center}.score .n{font-size:3rem;font-weight:700;color:var(--c);line-height:1.1}
+.prog{height:8px;background:var(--line);border-radius:6px;overflow:hidden;margin:8px 0}.prog i{display:block;height:100%;background:var(--c)}
+table.cal{width:100%;border-collapse:collapse;font-size:.9rem}table.cal td,table.cal th{border:1px solid var(--line);padding:4px}
+.sign{font-size:2.4rem;text-align:center}.notice{border:2px solid var(--ink);padding:10px;text-align:center;font-weight:600;border-radius:4px}
+u{text-decoration-thickness:2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><h1>Ôn tập &amp; Kiểm tra Học kì 1 – Lớp 6</h1><p>Năm học 2026–2027 · Tin học · Lịch sử – Địa lí · Công nghệ · Tiếng Anh</p></header>
+<nav class="tabs" id="tabs"></nav>
+<div class="seg" id="seg"></div>
+<main id="main"></main>
+</div>
+<script>
+const M=(q,o,a,e)=>({t:'m',q,o,a:'ABCD'.indexOf(a),e});
+const T=(q,s)=>({t:'t',q,s});
+const F=(q,a,e)=>({t:'f',q,a:[].concat(a),e});
+const S=(q,m)=>({t:'e',q,m});
+const OTH='Các tầng/kiến thức còn lại';
+const D=[
+/* ============ TIN HỌC ============ */
+{id:'tin',name:'Tin học',ic:'💻',col:'#2d5be3',min:35,secs:[{n:'Câu 1–40 (Trắc nghiệm)',qs:[
+M('Em hãy nêu hoạt động thông tin là gì?',['Tiếp nhận thông tin','Xử lí, lưu trữ thông tin','Truyền (trao đổi) thông tin','Tất cả các đáp án trên'],'D','Hoạt động thông tin gồm tiếp nhận, xử lí, lưu trữ và truyền (trao đổi) thông tin. Vì cả ba ý đầu đều đúng nên chọn "Tất cả các đáp án trên".'),
+M('Thao tác ghi nhớ và cất giữ tài liệu của con người được xếp vào hoạt động nào trong quá trình xử li thông tin?',['Thu nhận.','Lưu trữ','Xử lí.','Truyền.'],'B','Ghi nhớ, cất giữ để dùng về sau chính là lưu trữ thông tin.'),
+M('Phát biểu nào sau đây là đúng?',['Dữ liệu chỉ có thể được hiểu bởi những người có trình độ cao.','Dữ liệu là những giá trị số do con người nghĩ ra.','Dữ liệu được thể hiện dưới dạng con số, văn bản, hình ảnh, âm thanh.','Dữ liệu chỉ có ở trong máy tính.'],'C','Dữ liệu có nhiều dạng: số, văn bản, hình ảnh, âm thanh. Dữ liệu không chỉ là số và không chỉ có trong máy tính.'),
+M('Công cụ nào sau đây không phải là vật mang tin?',['Giấy.','Cuộn phim.','Thẻ nhớ.','Xô, chậu.'],'D','Giấy, cuộn phim, thẻ nhớ đều dùng để lưu thông tin. Xô, chậu không dùng để lưu thông tin.'),
+M('Mỗi website bắt buộc phải có',['tên cá nhân hoặc tổ chức sở hữu.','một địa chỉ truy cập.','địa chỉ trụ sở của đơn vị sở hữu.','địa chỉ thư điện tử.'],'B','Muốn truy cập được trang web thì bắt buộc phải có địa chỉ truy cập (địa chỉ web).'),
+M('Tai người bình thường có thể tiếp nhận thông tin nào bên dưới đây?',['Tiếng chim hót','Đi học mang theo áo mưa','Ăn sáng trước khi đến trường','Hẹn bạn Hương cùng đi học'],'A','Tai thu nhận âm thanh. Tiếng chim hót là âm thanh nên tai nghe được.'),
+M('Bàn phím, chuột, máy quét và webcam là những ví dụ về loại thiết bị nào của máy tính?',['Thiết bị ra.','Thiết bị lưu trữ.','Thiết bị vào.','Bộ nhớ.'],'C','Các thiết bị này đưa dữ liệu vào máy tính nên là thiết bị vào.'),
+M('Thiết bị nào sau đây của máy tính được ví như bộ não của con người?',['Màn hình.','Chuột.','Bàn phím.','CPU.'],'D','CPU (bộ xử lí trung tâm) điều khiển và xử lí thông tin nên được ví như bộ não.'),
+M('Việc quan sát biển báo giao thông trên đường thuộc hoạt động nào trong quá trình xử lí thông tin?',['Thu nhận thông tin','Truyền thông tin','Xử lí thông tin','Lưu trữ thông tin'],'A','Dùng mắt quan sát để biết thông tin là thu nhận thông tin.'),
+M('Trong các tên sau đây, tên nào không phải là tên của trình duyệt Web.',['Internet Explorer.','Mozilla Firefox.','Google Chorme.','Windows Explorer.'],'D','Windows Explorer là phần mềm quản lí tệp và thư mục của Windows, không phải trình duyệt web.'),
+M('Việc chia sẻ ảnh động vật hoang dã cho các bạn cùng xem thuộc hoạt động nào trong quá trình xử lí thông tin?',['Lưu trữ thông tin','Truyền thông tin','Xử lí thông tin','Thu nhận thông tin'],'B','Chia sẻ cho người khác cùng xem là trao đổi, truyền thông tin.'),
+M('Tính nhẩm một bài toán thuộc hoạt động nào trong quá trình xử lí thông tin?',['Thu nhận thông tin','Truyền thông tin','Xử lí thông tin','Lưu trữ thông tin'],'C','Tính nhẩm là dùng bộ não biến đổi thông tin thành kết quả, tức xử lí thông tin.'),
+M('Đơn vị đo dung lượng thông tin nhỏ nhất là gì?',['Byte','Digit','Kilobyte','Bit'],'D','Bit là đơn vị nhỏ nhất, chỉ nhận giá trị 0 hoặc 1.'),
+M('Bao nhiêu “bit” tạo thành một “byte”?',['8','9','32','36'],'A','1 byte = 8 bit.'),
+M('Có bao nhiêu “byte” tạo thành một “Kilobyte”?',['8','64','1024','2048'],'C','1 KB = 1024 byte.'),
+M('Dữ liệu trong máy tính được mã hóa thành dãy bit vì:',['Dãy bit đáng tin cậy hơn','Máy tính chỉ làm việc với hai kí tự 0 và 1','Dãy bit được xử lí dễ dàng hơn','Dãy bit chiếm ít dung lượng nhớ hơn'],'B','Máy tính chỉ làm việc với hai kí hiệu 0 và 1 nên mọi dữ liệu phải mã hóa thành dãy bit.'),
+M('Theo quy định của google, trẻ vị thành niên muốn đăng kí tài khoản thư điện tử thì:',['không được phép sử dụng gmail','chỉ được sử dụng tài khoản của người thân','cần có sự đồng ý, trợ giúp và quản lí của bố mẹ','cần phải cung cấp đầy đủ các thông tin về gia đình, trường học'],'C','Trẻ vị thành niên được dùng tài khoản khi có sự đồng ý, trợ giúp và quản lí của bố mẹ.'),
+M('Khả năng lưu trữ của một thiết bị nhớ là?',['Dung lượng nhớ','Khối lượng nhớ','Thể tích nhớ','Năng lực nhớ'],'A','Khả năng lưu trữ của thiết bị nhớ gọi là dung lượng nhớ.'),
+M('Một mạng máy tính gồm',['Tối thiểu năm máy tính được liên kết với nhau.','Một số máy tính bàn.','Hai hoặc nhiều máy tính được kết nối với nhau.','Tất cả các máy tính trong một phòng hoặc trong một nhà.'],'C','Mạng máy tính gồm hai hay nhiều máy tính được kết nối để trao đổi dữ liệu.'),
+M('Đâu không phải là thiết bị kết nối:',['Đường truyền dữ liệu','Bộ chia','Bộ chuyển mạch','Máy tính'],'D','Máy tính là thiết bị đầu cuối. Đường truyền, bộ chia, bộ chuyển mạch là thiết bị kết nối.'),
+M('Đâu là nhược điểm của thư điện tử:',['Gửi đi chậm, có thể mất cả tuần','Có thể bị virus, tin tặc tấn công','Chỉ gửi được cho một người','Không thể gửi kèm tệp tin, hình ảnh….'],'B','Thư điện tử gửi nhanh, gửi được nhiều người và kèm tệp; nhược điểm là có thể bị virus, tin tặc tấn công.'),
+M('Thiết bị nào sau đây không phải thiết bị đầu cuối ?',['Máy tính','Máy in','Bộ định tuyến','Máy quét'],'C','Bộ định tuyến là thiết bị kết nối mạng, không phải thiết bị đầu cuối.'),
+M('Thiết bị nào có khả năng kết nối các máy tính thành mạng không dây',['Dây cáp','Máy in','Bộ chuyển mạch','Bộ định tuyến không dây'],'D','Bộ định tuyến không dây (Wi-Fi router) tạo mạng không dây cho các máy tính.'),
+M('Một máy tính bảng đang được kết nối với mạng không dây. Máy tính bảng là thành phần nào trong mạng máy tính.',['Thiết bị đầu cuối','Thiết bị kết nối','Phần mềm mạng','Thiết bị vào'],'A','Máy tính bảng là thiết bị người dùng trực tiếp sử dụng nên là thiết bị đầu cuối.'),
+M('Để kết nối với Internet, máy tính phải được cài đặt và cung cấp dịch vụ bởi',['Người quản trị mạng máy tính.','Người quản trị mạng xã hội.','Nhà cung cấp dịch vụ Internet.','Một máy tinh khác.'],'C','Nhà cung cấp dịch vụ Internet (ISP) cài đặt và cung cấp đường truyền Internet.'),
+M('Người dùng có thể tiếp cận và chia sẻ thông tin một cách nhanh chóng, tiện lợi, không phụ thuộc vào vị trí địa lý khi người dùng kết nối vào đâu?',['Laptop','Máy tính','Mạng máy tính','Internet'],'D','Internet kết nối toàn cầu nên chia sẻ thông tin không phụ thuộc vị trí địa lí.'),
+M('Internet là mạng:',['Kết nối hai máy tính với nhau','Kết nối các máy tính trong một nước','Kết nối nhiều mạng máy tính trên phạm vi toàn cầu','Kết nối các máy tính trong một thành phố'],'C','Internet là mạng kết nối nhiều mạng máy tính trên phạm vi toàn cầu.'),
+M('Khi sử dụng lại các thông tin trên mạng cần lưu ý đến vấn đề là:',['Các từ khóa liên quan đến thông tin cần tìm','Các từ khóa liên quan đến trang web','Địa chỉ của trang web','Bản quyền'],'D','Dùng lại thông tin trên mạng phải tôn trọng bản quyền của tác giả.'),
+M('Đâu là tên gọi của một nhà cung cấp dịch vụ Internet ở nước ta:',['Vinhome','Sunhouse','Mobiphone','Media'],'C','Mobifone là nhà cung cấp dịch vụ viễn thông, Internet. Vinhome và Sunhouse không phải.'),
+M('Bạn Thành đang cùng gia đình xem một bộ phim hoạt hình mà bạn yêu thích trên mạng. Theo em, bạn Thành sử dụng dịch vụ internet nào?',['Thư điện tử','Mạng xã hội','Duyệt web','Tìm kiếm thông tin'],'C','Xem phim trực tuyến trên các trang web là dịch vụ duyệt web.'),
+M('Thiết bị nào sau đây không thể kết nối Internet?',['Điện thoại thông minh','Màn hình máy tính','Tivi thông minh','Máy tính để bàn'],'B','Màn hình chỉ hiển thị, không tự kết nối Internet. Các thiết bị còn lại có thể kết nối.'),
+M('Phát biểu nào sau đây không phải là lợi ích của việc sử dụng Internet đối với học sinh?',['Giúp tiết kiệm thời gian và cung cấp nhiều tư liệu làm bài tập dự án.','Giúp nâng cao kiến thức bằng cách tham gia các khoá học trực tuyến.','Giúp giải trí bằng cách xem mạng xã hội và chơi điện tử suốt cả ngày.','Giúp mở rộng giao lưu kết bạn với các bạn ở nước ngoài.'],'C','Chơi điện tử, xem mạng xã hội cả ngày gây hại cho học tập và sức khỏe, không phải lợi ích.'),
+M('Người dùng có thể tiếp cận và chia sẻ thông tin một cách nhanh chóng, tiện lợi, không phụ thuộc vào vị trí địa lý khi người dùng kết nối vào đâu?',['Laptop','Máy tính','Mạng máy tính','Internet'],'D','Internet là mạng toàn cầu nên thông tin không bị giới hạn bởi vị trí địa lí.'),
+M('Hành động nào sai khi sử dụng Internet?',['Tra cứu, tìm kiếm thông tin','Chia sẻ thông tin chưa được xác minh','Tải về một bài hát được chia sẻ miễn phí','Gửi email cho bạn bè.'],'B','Chia sẻ thông tin chưa kiểm chứng có thể lan truyền tin giả. Các việc còn lại là đúng.'),
+M('Một bạn học lớp em đã cùng gia đình chuyển đến thành phố khác sinh sống và học tập. Các bạn trong lớp muốn liên lạc với bạn ấy. Theo em, phương thức liên lạc nào sau đây thuận tiện và tiết kiệm chi phí nhất?',['gọi điện thoại','gọi video trực tuyến','gửi thư qua đường bưu điện','đi đến nhà bạn ấy'],'B','Gọi video qua Internet vừa thấy mặt, nói chuyện được ngay, vừa ít tốn kém.'),
+M('Việc nào sau đây mà em có thể thực hiện được khi truy cập Internet?',['Đi leo núi','Chạy bộ','Học tiếng anh trực tuyến','Chơi bóng rổ'],'C','Học trực tuyến làm được qua Internet. Leo núi, chạy bộ, chơi bóng rổ cần vận động ngoài đời.'),
+M('Phần mềm giúp người sử dụng truy cập các trang web trên Internet gọi là gì?',['Trình duyệt web.','Địa chỉ web.','Website.','Công cụ tìm kiếm.'],'A','Trình duyệt web (Chrome, Firefox…) giúp truy cập và xem các trang web.'),
+M('Kết quả của việc tìm kiếm bằng máy tìm kiếm là',['danh sách tên tác giả các bài viết có chứa từ khóa tìm kiếm','danh sách các liên kết trỏ đến trang web có chứa từ khóa tìm kiếm','danh sách trang chủ của các website có liên quan','nội dung của một trang web có chứa từ khóa tìm kiếm'],'B','Máy tìm kiếm trả về danh sách các liên kết trỏ đến trang web chứa từ khóa.'),
+M('Để tìm kiếm thông tin về virus Corona, em sử dụng từ khóa nào sau đây để thu hẹp phạm vi tìm kiếm',['Corona','Virus Corona','"Virus Corona”','“Virus”+”Corona”'],'C','Đặt cụm từ trong dấu ngoặc kép để máy tìm đúng cụm từ đó, giúp thu hẹp phạm vi tìm kiếm.')
+]}]},
+/* ============ LỊCH SỬ - ĐỊA LÍ ============ */
+{id:'sd',name:'Sử – Địa',ic:'🌏',col:'#b86a00',min:45,secs:[
+{n:'LS: Trắc nghiệm',qs:[
+M('Đứng đầu nhà nước Ai Cập là?',['Pha-ra-ông','Thiên tử.','En-xi','Vua'],'A','Người đứng đầu nhà nước Ai Cập cổ đại gọi là Pha-ra-ông.'),
+M('Ai là người đã thống nhất Ai Cập cổ đại ?',['Vua Ram-sét','Vua Na-mơ','Vua Tu-tan-kha-mun','Tần Thuỷ Hoàng'],'B','Vua Na-mơ thống nhất Ai Cập khoảng năm 3200 TCN. Tần Thủy Hoàng là của Trung Quốc.'),
+M('Lưỡng Hà nằm trên lưu vực 2 con sông là ?',['Ti-gơ-rơ và Hoàng Hà','Ơ-phơ-rát và Trường Giang','Ti-gơ-rơ và Ơ-Phơ-rát','Ti-gơ-rơ và sông Nin'],'C','Lưỡng Hà nghĩa là "vùng đất giữa hai sông" Ti-grơ và Ơ-phơ-rát. Hoàng Hà, Trường Giang ở Trung Quốc; sông Nin ở Ai Cập.'),
+M('Con sông nào là con sông thiêng liêng trong đời sống tâm linh của người Ấn Độ ?',['Sông Nin','Sông Ấn','Sông Trường Giang','Sông Hằng'],'D','Người Ấn Độ coi sông Hằng là dòng sông thiêng liêng.'),
+M('Con sông nào ở Trung Quốc được người dân nơi đây gọi là “Sông Mẹ” ?',['Sông Hoàng Hà','Sông Mê kông','Sông Trường Giang','Sông Nin'],'A','Hoàng Hà bồi đắp phù sa, nuôi dưỡng nền văn minh Trung Hoa nên được gọi là "Sông Mẹ".'),
+M('Nước nào đã thống nhất Trung Quốc vào năm 221 TCN ?',['Nước Triệu','Nước Tần','Nước Yên','Nước Sở'],'B','Nước Tần, do Tần Thủy Hoàng đứng đầu, thống nhất Trung Quốc năm 221 TCN.'),
+M('Cảng biển nổi tiếng nhất của Hy Lạp thời cổ đại là?',['Cảng Cơ-phu','Cảng Đê-lốt','Cảng Pire','Cảng Xpac'],'C','Cảng Pi-rê (Pire) là cảng biển nổi tiếng nhất của Hy Lạp cổ đại.'),
+M('Tổ chức nhà nước của La mã thời kì đế chế quyền lực tập trung trong tay của ai ?',['Viện Nguyên lão','Đại hội nhân dân','Giới chủ nô giàu có','Hoàng đế'],'D','Thời kì đế chế, mọi quyền lực tập trung vào tay Hoàng đế.'),
+M('Chữ viết của người Trung Quốc là?',['Chữ hình nêm','Chữ tượng hình','Chữ La tinh','Chữ Phạn'],'B','Người Trung Quốc dùng chữ tượng hình (giáp cốt văn → chữ Hán). Chữ hình nêm là của Lưỡng Hà, chữ Phạn là của Ấn Độ.'),
+M('Hai tôn giáo lớn được sinh ra ở Ấn Độ cổ đại là:',['Phật giáo và Thiên Chúa giáo','Ấn Độ giáo và Hồi giáo','Phật giáo và Ấn Độ giáo','Nho giáo và Đạo giáo'],'C','Phật giáo và Ấn Độ giáo ra đời ở Ấn Độ. Nho giáo, Đạo giáo là của Trung Quốc.')]},
+{n:'LS: Đúng / Sai',qs:[
+T('Nhận định nào sau đây đúng hay sai về thành tựu văn hóa tiêu biểu của Trung Quốc cổ?',[['Giáp cốt văn là loại chữ viết cổ của Trung Quốc xuất hiện từ thời nhà Thương.','Đ','Giáp cốt văn là chữ khắc trên mai rùa, xương thú từ thời Thương.'],['"Kinh Thi" là tập thơ cổ nhất của Trung Quốc do Khổng Tử sưu tập và chỉnh lý.','Đ','Kinh Thi là tập thơ cổ nhất Trung Quốc, do Khổng Tử sưu tập, chỉnh lí.'],['Sở Từ gắn liền với tên tuổi của nhà thơ yêu nước Khuất Nguyên.','Đ','Khuất Nguyên là tác giả tiêu biểu của Sở Từ.'],['Giấy là một trong bốn đại phát minh cổ đại của Trung Quốc','Đ','Bốn phát minh lớn: giấy, kĩ thuật in, la bàn, thuốc súng. (Đề cương không ghi đáp án câu d; theo kiến thức SGK, đây là ý đúng.)']]),
+T('Trong các đặc điểm sau, đâu là ý đúng, ý sai về văn hóa của Ai Cập cổ đại',[['Phát minh ra giấy từ cây papyrus.','Đ','Người Ai Cập làm giấy từ cây cói papyrus.'],['Sử dụng chữ tượng hình để ghi lại các sự kiện lịch sử.','Đ','Chữ tượng hình Ai Cập được viết trên giấy papyrus, khắc lên đá.'],['Đã phát triển hệ thống chữ cái hoàn chỉnh.','S','Ai Cập dùng chữ tượng hình, chưa có hệ chữ cái hoàn chỉnh (chữ cái do người Phoenicia sáng tạo).'],['Kỹ thuật ướp xác để bảo quản xác ướp','Đ','Ướp xác là thành tựu nổi tiếng, tạo ra các xác ướp.']]),
+T('Mỗi nhận định sau đây đúng hay sai về Điều kiện tự nhiên của Ấn Độ cổ đại',[['Ấn Độ là một bán đảo lớn ở Nam Á, có ba mặt giáp biển.','Đ','Ấn Độ là bán đảo lớn, ba mặt giáp biển.'],['Dãy Vin-di-a ở miền Trung Ấn Độ chia đôi đất nước thành hai phần Bắc và Nam Ấn.','Đ','Dãy Vin-di-a chia Ấn Độ thành Bắc Ấn và Nam Ấn.'],['Nền văn minh Ấn Độ cổ đại chỉ hình thành và phát triển duy nhất tại lưu vực sông Hằng.','S','Sai – hình thành ở cả lưu vực sông Ấn và sông Hằng.'],['Sông Ấn và sông Hằng mang lại nguồn nước tưới tiêu và lượng phù sa màu mỡ cho sản xuất nông nghiệp.','Đ','Hai con sông bồi đắp phù sa, cung cấp nước cho nông nghiệp.']])]},
+{n:'LS: Tự luận',qs:[
+S('Em hãy kể tên một số thành tựu văn hoá của La Mã vẫn được ứng dụng trong thời kì hiện đại ?','<p>+ Hệ chữ số La Mã.</p><p>+ Hệ chữ cái La-tinh (là nền tảng cho hơn 200 ngôn ngữ và chữ viết hiện nay).</p><p>+ Hệ thống luật pháp của La Mã (trở thành nền tảng cho việc xây dựng luật pháp ở các nước Âu – Mĩ sau này).</p><p>+ Bê tông</p>'),
+S('Những thành tựu văn hoá tiêu biểu Ấn Độ cổ đại','<p>- Chữ viết: chữ Phạn được sử dụng phổ biến</p><p>- Văn học: Hai bộ sử thi nổi tiếng là Ma-ha-bha-ra-ta và Ra-ma-ya-na.</p><p>- Sáng tạo ra hệ thống 10 chữ số.</p><p>- Là quê hương của: Phật giáo và Ấn Độ giáo.</p><p>- Công trình kiến trúc tiêu biểu: đại bảo tháp San-chi, chùa hang A-gian-ta…</p>')]},
+{n:'ĐL: Trắc nghiệm',qs:[
+M('Có trạng thái quánh dẻo đến rắn là trạng thái vật chất của lớp nào sau đây?',['Vỏ lục địa','Vỏ đại dương','Lớp Manti','Lớp nhân'],'C','Lớp man-ti có vật chất ở trạng thái quánh dẻo đến rắn.'),
+M('Việt Nam là quốc gia thuộc mảng kiến tạo nào trong các mảng sau đây?',['Mảng Bắc Mỹ','Mảng Nam Mỹ','Mảng Phi','Mảng Âu – Á'],'D','Việt Nam nằm trên mảng Âu – Á.'),
+M('Trong các loại khoáng sản sau, loại khoáng sản nào là khoáng sản phi kim loại?',['Thạch anh','Sắt','Than đá','Dầu mỏ'],'A','Thạch anh là khoáng sản phi kim loại. Sắt là kim loại; than đá, dầu mỏ là nhiên liệu.'),
+M('Nhận định nào trong các nhận định sau là đúng về đồng bằng?',['Đồng bằng là dạng địa hình bằng phẳng hoặc gợn sóng','Đồng bằng có độ cao trên 500m so với mực nước biển','Đồng bằng là dạng địa hình nhô cao rõ rệt trên mặt đất','Đồng bằng là dạng địa hình chia tách với các vùng xung quanh'],'A','Đồng bằng thấp (dưới 200m), bằng phẳng hoặc gợn sóng. Các ý khác mô tả núi, cao nguyên.'),
+M('Cấu tạo của Trái Đất gồm mấy lớp?',['2 lớp','3 lớp','4 lớp','5 lớp'],'B','Trái Đất gồm 3 lớp: vỏ Trái Đất, man-ti, nhân.'),
+M('Dòng vật chất nóng chảy tồn tại bên trong núi lửa được gọi là gì?',['Dung nham','Mắc ma','Nham thạch','Vật chất lỏng'],'B','Vật chất nóng chảy trong núi lửa là mắc-ma; khi phun ra ngoài mặt đất gọi là dung nham.'),
+M('Đâu là hậu quả của một trận động đất khi xảy ra ngoài biển?',['Sóng thần','Thiệt mạng','Sập nhà','Hư hại tài sản'],'A','Động đất ngoài biển có thể gây sóng thần. Các ý còn lại là hậu quả chung trên đất liền.'),
+M('Trong các thành phần không khí sau đây, thành phần nào chiếm tỉ lệ ít nhất?',['Khí Oxy','Hơi nước','Khí Ni-tơ','Mưa'],'B','Ni-tơ ~78%, oxy ~21%, hơi nước chỉ chiếm tỉ lệ rất nhỏ. "Mưa" không phải thành phần của không khí.'),
+M('Trên bề mặt Trái Đất có mấy khối khí?',['2 khối khí','3 khối khí','4 khối khí','5 khối khí'],'C','Có 4 khối khí: nóng, lạnh, đại dương, lục địa.'),
+M('Dụng cụ dung để đo khí áp là?',['Động nghi','Nhiệt kế','Vũ kế','Khí áp kế'],'D','Khí áp kế đo khí áp; nhiệt kế đo nhiệt độ; vũ kế đo lượng mưa.')]},
+{n:'ĐL: Đúng / Sai',qs:[
+T('Nhận định sau đây đúng hay sai về hiện tượng núi lửa và cấu tạo của núi lửa',[['Núi lửa hình thành do mắc-ma từ trong lòng Trái Đất phun trào ra ngoài qua các khe nứt của vỏ Trái Đất.','Đ','Đúng khái niệm núi lửa.'],['Các bộ phận chính của một núi lửa bao gồm: lò mắc-ma, ống phun, miệng núi lửa và các mảng kiến tạo.','S','Mảng kiến tạo không phải bộ phận của núi lửa.'],['Trước khi núi lửa phun trào thường có một số dấu hiệu nhận biết như mặt đất rung nhẹ, nóng hơn hoặc có khí bốc lên ở miệng núi.','Đ','Đây là các dấu hiệu báo trước núi lửa phun trào.'],['Các vùng đất xung quanh núi lửa đã tắt hoàn toàn không có giá trị kinh tế do lớp tro bụi tích tụ lâu ngày làm đất đai bị cằn cỗi.','S','Tro bụi núi lửa phân hủy thành đất rất màu mỡ, thuận lợi cho nông nghiệp và du lịch.']]),
+T('Nhận định sau đây đúng hay sai về kỹ năng ứng phó khi xảy ra động đất',[['Khi đang ở trong lớp học mà có động đất xảy ra, hành động đúng nhất là ngay lập tức chen lấn, chạy thật nhanh ra hành lang hoặc dùng thang máy để xuống đất.','S','Không chen lấn, không dùng thang máy; phải bình tĩnh trú dưới gầm bàn, tránh xa cửa kính.'],['Khi đang ở trong nhà, nếu không kịp chạy ra ngoài, em nên trốn dưới gầm bàn, gầm giường vững chắc hoặc đứng ở góc phòng để tránh các vật dụng rơi vào đầu.','Đ','Trú dưới vật vững chắc hoặc góc phòng giúp tránh vật rơi.'],['Khi đang ở ngoài đường, em cần chạy vào đứng sát dưới hiên của các tòa nhà cao tầng hoặc dưới các cột điện lớn để trú ẩn.','S','Nơi nguy hiểm vì có thể rơi kính, gạch, đổ cột điện. Cần ra nơi trống trải.'],['Sau khi chấn động của trận động đất đầu tiên kết thúc, người dân có thể yên tâm quay trở lại nhà ngay lập tức vì sẽ không có các dư chấn tiếp theo.','S','Sau động đất thường có dư chấn nên chưa được quay lại nhà ngay.']])]},
+{n:'ĐL: Trả lời ngắn',qs:[
+F('Việc phát triển du lịch sinh thái, tham quan và leo núi thường là thế mạnh kinh tế nổi bật của dạng địa hình nào?',['núi'],'Đáp án: Núi. Địa hình núi có cảnh quan đẹp, thuận lợi cho du lịch sinh thái, leo núi.'),
+F('Hiện tượng nhiệt độ trung bình của Trái Đất tăng lên, làm thay đổi các yếu tố khí hậu toàn cầu được gọi chung là gì?',['biến đổi khí hậu'],'Đáp án: Biến đổi khí hậu.'),
+F('Hiện tượng nào xảy ra ở hai vùng cực của Trái Đất là hậu quả trực tiếp của việc nhiệt độ Trái Đất nóng lên?',['băng tan','tan băng'],'Đáp án: Băng tan (hoặc Tan băng).')]},
+{n:'ĐL: Tự luận',qs:[
+S('Hãy kể tên các lớp của Trái Đất? Con người sinh sống ở lớp nào trong các lớp vừa kể?','<p>- Kể tên các lớp của Trái Đất:</p><p>+ Vỏ Trái Đất</p><p>+ Lớp manti</p><p>+ Lớp nhân</p><p>- Con người sinh sống ở vỏ Trái Đất</p>'),
+S('Các dạng địa hình chính trên Trái Đất? Trong các dạng địa hình trên, dạng địa hình nào là con người lựa chọn làm nơi sinh sống? Vì sao?','<p>- Các dạng địa hình chính:</p><p>+ Núi: cao trên 500m, nhô cao rõ rệt gồm đỉnh núi, sườn núi, chân núi</p><p>+ Cao nguyên: cao trên 500m, là dạng địa hình tương đối bằng phẳng hoặc gợn sóng, sườn dốc</p><p>+ Đồi: cao không quá 200m, đỉnh tròn, sườn thoải</p><p>+ Đồng bằng: địa hình thấp dưới 200m, bằng phẳng hoặc gợn sóng, độ dốc nhỏ</p><p>- Con người lựa chọn địa hình đồng bằng làm nơi sinh sống.</p><p>- Vì: + Thuận tiện cho việc đi lại + Dễ dàng xây dựng các công trình + Phát triển kinh tế …</p>'),
+S('Kể tên các tầng của khí quyển? Tầng khí quyển nào có liên quan trực tiếp tới đời sống con người?','<p>- Các tầng khí quyển:</p><p>+ Tầng đối lưu</p><p>+ Tầng bình lưu</p><p>+ Các tầng cao của khí quyển</p><p>- Tầng có mối quan hệ trực tiếp tới đời sống con người là: tầng đối lưu</p>')]}
+]},
+/* ============ CÔNG NGHỆ ============ */
+{id:'cn',name:'Công nghệ',ic:'🏠',col:'#12805c',min:45,secs:[
+{n:'Nhà ở (Câu 1–17)',qs:[
+M('Vật liệu truyền thống thường được dùng để xây dựng nhà ở nông thôn xưa là gì?',['Cốt thép và kính cường lực','Tre, gỗ, lá, đất sét','Nhôm và nhựa tổng hợp','Đá hoa cương cao cấp'],'B','Nhà nông thôn xưa dùng vật liệu sẵn có trong tự nhiên: tre, gỗ, lá, đất sét.'),
+M('Vật liệu xây dựng nào sau đây được sử dụng phổ biến trong các ngôi nhà hiện đại?',['Lá cọ, lá dừa','Gạch, cát, xi măng, cốt thép','Bùn trộn rơm','Tre nứa buộc dây thừng'],'B','Nhà hiện đại dùng gạch, cát, xi măng, cốt thép. Các vật liệu khác là vật liệu truyền thống.'),
+M('Câu ca dao “Nhà sạch thì mát, bát sạch ngon cơm” nói lên điều gì về vai trò của nhà ở?',['Nhà phải thật to lớn mới đáng sống','Nhà ở cần được giữ gìn sạch sẽ, ngăn nắp để tạo sự thoải mái, khỏe mạnh','Việc nấu ăn quan trọng hơn việc ở nhà','Nhà chỉ cần đẹp là đủ'],'B','Câu ca dao nhắc giữ nhà sạch sẽ, ngăn nắp để thoải mái và khỏe mạnh.'),
+M('Kiến trúc nhà nào sau đây đặc trưng ở khu vực thành phố?',['Nhà biệt thự, nhà nổi, nhà sàn.','Nhà chung cư, nhà liền kề, nhà sàn.','Nhà chung cư, nhà liền kề, nhà biệt thự.','Nhà ba gian truyền thống có khu nhà phụ để nấu ăn.'],'C','Thành phố đặc trưng có nhà chung cư, nhà liền kề, nhà biệt thự. Nhà sàn, nhà nổi là ở vùng khác.'),
+M('Kiến trúc nhà đặc trưng ở Tây Nguyên là?',['Nhà sàn.','Nhà chung cư.','Nhà liền kề.','Nhà nổi.'],'A','Tây Nguyên đặc trưng nhà sàn.'),
+M('Gia đình An dự định xây nhà ở vùng thường xuyên xảy ra ngập lụt ven sông nước. Kiểu nhà nào sau đây là phù hợp nhất?',['Nhà chung cư cao tầng','Nhà sàn hoặc nhà nổi','Nhà biệt thự sân vườn','Nhà ống ngầm dưới đất'],'B','Vùng ngập lụt cần nhà sàn (nâng cao) hoặc nhà nổi (nổi trên nước) để an toàn.'),
+M('Công việc nào sau đây thuộc giai đoạn thi công thô?',['Làm móng, dựng khung nhà.','Trang trí nội thất.','Lát gạch nền nhà.','Lắp đặt rèm cửa.'],'A','Thi công thô gồm phần khung, kết cấu: móng, cột, tường, mái. Các việc còn lại thuộc giai đoạn hoàn thiện.'),
+M('Vật liệu nào sau đây thuộc nhóm vật liệu xây dựng tự nhiên truyền thống?',['Cốt thép','Nhựa tổng hợp','Gỗ tự nhiên','Kính cường lực'],'C','Gỗ tự nhiên lấy từ thiên nhiên. Cốt thép, nhựa, kính là vật liệu nhân tạo.'),
+M('Vì sao gạch không nung lại được khuyên dùng trong xây dựng nhà ở hiện đại?',['Vì có giá thành đắt đỏ hơn các loại gạch khác','Vì thân thiện với môi trường và tiết kiệm năng lượng','Vì có trọng lượng rất nặng khó thi công','Vì chỉ dùng cho nhà tạm bợ'],'B','Gạch không nung không cần đốt bằng than, củi nên ít ô nhiễm và tiết kiệm năng lượng.'),
+M('Các bước chính trong quá trình xây dựng một ngôi nhà gồm:',['Thiết kế -> Thi công thô -> Hoàn thiện','Hoàn thiện -> Thiết kế -> Thi công thô','Thi công thô -> Thiết kế -> Hoàn thiện','Sử dụng ngay không cần thiết kế'],'A','Thứ tự: thiết kế, rồi thi công thô, rồi hoàn thiện.'),
+M('Giai đoạn thi công thô của ngôi nhà bao gồm công việc nào?',['Sơn tường và lát gạch nền','Lắp đặt hệ thống đèn trang trí','Xây móng, đổ cột, dựng tường và mái','Bày trí nội thất và rèm cửa'],'C','Thi công thô gồm xây móng, đổ cột, dựng tường, mái.'),
+M('Người làm nhiệm vụ thiết kế không gian và hình dáng kiến trúc ngôi nhà là ai?',['Thợ sơn.','Kiến trúc sư.','Thợ điện.','Thợ nề.'],'B','Kiến trúc sư thiết kế không gian và hình dáng ngôi nhà.'),
+M('Vì sao công đoạn thi công móng nhà lại đóng vai trò quan trọng nhất trong thi công thô?',['Vì móng nhà quyết định tính thẩm mỹ và màu sắc của ngôi nhà.','Vì móng nhà chịu toàn bộ tải trọng của ngôi nhà, đảm bảo công trình vững chắc, hạn chế hiện tượng sụt lún.','Vì móng nhà là nơi lắp đặt toàn bộ các thiết bị điện tử gia dụng.','Vì móng nhà giúp rút ngắn thời gian hoàn thiện công trình.'],'B','Móng chịu toàn bộ tải trọng của nhà, giúp nhà vững chắc, hạn chế sụt lún.'),
+M('Ngôi nhà thông minh (Smart home) có đặc điểm nổi bật nào?',['Sử dụng hoàn toàn sức người để điều khiển mọi thiết bị','Tự động hóa các thiết bị điện và tiết kiệm năng lượng','Không cần sử dụng nguồn điện','Chỉ dùng cho mục đích thương mại'],'B','Nhà thông minh tự động hóa thiết bị điện và tiết kiệm năng lượng.'),
+M('Để tiết kiệm điện năng chiếu sáng trong ngôi nhà, gia đình em nên chọn giải pháp nào?',['Bật tất cả đèn các phòng suốt cả ngày','Sử dụng đèn LED và tận dụng ánh sáng tự nhiên','Dùng bóng đèn sợi đốt công suất lớn','Đóng kín cửa sổ và bật đèn điện ban ngày'],'B','Đèn LED tiết kiệm điện, kết hợp ánh sáng tự nhiên ban ngày.'),
+M('Ngôi nhà thông minh có các đặc điểm nào?',['An ninh, an toàn, tiết kiệm năng lượng.','Lãng phí năng lượng, an ninh, an toàn.','Tiện ích, an ninh, an toàn, tiết kiệm năng lượng.','Tiện ích, tiết kiệm năng lượng.'],'C','Nhà thông minh có đủ 4 đặc điểm: tiện ích, an ninh, an toàn, tiết kiệm năng lượng.'),
+M('Các thiết bị trong ngôi nhà thông minh được điều khiển từ xa thông qua các thiết bị như:',['Điện thoại đời cũ, máy tính bảng có kết nối internet.','Điện thoại, máy tính bảng không có kết nối internet.','Điều khiển, máy tính không có kết nối internet.','Điện thoại thông minh, máy tính bảng có kết nối internet.'],'D','Điều khiển từ xa cần điện thoại thông minh, máy tính bảng có kết nối Internet.')]},
+{n:'Ăn uống & thực phẩm (Câu 18–40)',qs:[
+M('Thực phẩm cung cấp chất dinh dưỡng gì cho cơ thể con người?',['Chất bột đường, chất béo, chất đạm, vitamin và chất khoáng','Chỉ cung cấp nước cho cơ thể','Chỉ tạo ra năng lượng để ngủ','Giúp cơ thể ngừng phát triển'],'A','Thực phẩm cung cấp bột đường, chất béo, chất đạm, vitamin và chất khoáng.'),
+M('Nhóm thực phẩm giàu chất đạm (Protein) gồm những loại nào?',['Thịt, cá, trứng, sữa, đậu hũ','Gạo, ngô, khoai, sắn','Dầu thực vật, mỡ lợn','Rau xanh và quả chín'],'A','Thịt, cá, trứng, sữa, đậu hũ giàu chất đạm. Gạo, ngô, khoai, sắn giàu tinh bột; dầu mỡ giàu chất béo; rau quả giàu vitamin.'),
+M('Tại sao chúng ta cần phải ăn uống đa dạng, kết hợp nhiều loại thực phẩm khác nhau?',['Vì ăn một loại sẽ nhanh chán','Vì cơ thể cần đầy đủ và cân đối các chất dinh dưỡng để phát triển','Vì tốn ít tiền hơn','Vì không cần nấu nướng phức tạp'],'B','Không loại thực phẩm nào đủ mọi chất, nên cần kết hợp để cơ thể đủ và cân đối dinh dưỡng.'),
+M('Chất xơ có tác dụng gì đối với cơ thể?',['Hỗ trợ hoạt động của hệ tiêu hóa.','Cấu tạo cơ thể.','Tích trữ năng lượng dưới da.','Tham gia cấu tạo hồng cầu.'],'A','Chất xơ giúp hệ tiêu hóa hoạt động tốt.'),
+M('Một người thường xuyên lao động và vận động nhiều nên bổ sung nhóm thực phẩm nào để cung cấp năng lượng cho cơ thể?',['Nhóm thực phẩm giàu chất khoáng.','Nhóm thực phẩm giàu vitamin.','Nhóm thực phẩm giàu chất tinh bột, chất đường và chất béo.','Nhóm thực phẩm chỉ giàu chất xơ.'],'C','Tinh bột, đường và chất béo là nhóm cung cấp năng lượng chính.'),
+M('Khi ăn uống đúng cách, chúng ta nên làm gì?',['Ăn thật nhanh.','Vừa ăn vừa xem điện thoại.','Tập trung và nhai kĩ thức ăn.','Bỏ bữa khi không thích món ăn.'],'C','Ăn tập trung, nhai kĩ giúp tiêu hóa tốt. Ăn nhanh, vừa ăn vừa xem điện thoại, bỏ bữa đều không tốt.'),
+M('Nhu cầu lượng nước tối thiểu mỗi ngày của một người thường khoảng bao nhiêu?',['0,5 – 1 lít.','1,5 – 2 lít.','2,5 – 3 lít.','3,5 – 4 lít.'],'B','Người bình thường cần uống khoảng 1,5 – 2 lít nước mỗi ngày.'),
+M('Phương pháp bảo quản thực phẩm nào phổ biến nhất trong tủ lạnh gia đình?',['Làm khô','Ướp muối','Làm lạnh và đông lạnh','Đóng hộp công nghiệp'],'C','Tủ lạnh bảo quản bằng làm lạnh (ngăn mát) và đông lạnh (ngăn đá).'),
+M('Mục đích chính của việc bảo quản thực phẩm là gì?',['Giữ cho thực phẩm tươi ngon lâu hơn, không bị hỏng và giữ nguyên dinh dưỡng','Làm cho thực phẩm biến đổi màu sắc','Làm tăng trọng lượng thực phẩm','Làm thực phẩm chín ngay lập tức'],'A','Bảo quản để thực phẩm tươi lâu, không hỏng, giữ chất dinh dưỡng.'),
+M('Thực phẩm nào sau đây thường được bảo quản bằng phương pháp làm khô (phơi khô, sấy khô)?',['Rau sống','Cá khô, tôm khô, nấm hương khô','Sữa tươi nguyên chất','Thịt bò tươi vừa mổ'],'B','Cá khô, tôm khô, nấm hương khô là thực phẩm đã được phơi, sấy khô.'),
+M('Khi cất giữ thịt sống trong ngăn đá tủ lạnh, cần chú ý điều gì để đảm bảo vệ sinh?',['Để trực tiếp thịt lên kệ tủ không cần bọc','Bọc kín hoặc cho vào hộp đựng chuyên dụng để tránh lây nhiễm chéo','Để chung với rau quả ăn sống','Không cần rửa sạch trước khi cấp đông'],'B','Bọc kín, đựng hộp riêng để vi khuẩn từ thịt sống không lây sang thực phẩm khác.'),
+M('Phương pháp chế biến thực phẩm có sử dụng nhiệt gồm những cách nào?',['Luộc, kho, rán (chiên), nướng','Trộn hỗn hợp rau sống không nấu','Ngâm muối xổi nhanh','Ướp lạnh sâu'],'A','Luộc, kho, rán, nướng đều dùng nhiệt để làm chín.'),
+M('Bảo quản thực phẩm bằng phương pháp đông lạnh thường được thực hiện ở nhiệt độ nào?',['Dưới 0°C.','Từ 10°C đến 20°C.','Từ 30°C đến 40°C.','Trên 50°C.'],'A','Đông lạnh thực hiện ở nhiệt độ dưới 0°C.'),
+M('Phương pháp chế biến thực phẩm nào sử dụng nhiệt để làm chín thực phẩm trong nước?',['Luộc.','Trộn.','Muối chua.','Phơi khô.'],'A','Luộc là làm chín thực phẩm trong nước sôi.'),
+M('Phương pháp nào sau đây thuộc nhóm chế biến thực phẩm không sử dụng nhiệt?',['Luộc.','Hấp.','Xào.','Trộn dầu giấm.'],'D','Trộn dầu giấm không dùng nhiệt. Luộc, hấp, xào đều dùng nhiệt.'),
+M('Vì sao cần phải nấu chín thực phẩm trước khi ăn đối với đa số các loại thịt, cá?',['Để tiêu diệt vi khuẩn và kí sinh trùng gây bệnh','Để thực phẩm dai hơn','Để làm mất hoàn toàn chất dinh dưỡng','Để giảm trọng lượng món ăn'],'A','Nấu chín tiêu diệt vi khuẩn, kí sinh trùng, an toàn cho sức khỏe.'),
+M('Phương pháp chế biến món ăn nào giúp hạn chế chất béo, tốt cho tim mạch?',['Rán ngập dầu','Xào nhiều mỡ','Luộc hoặc hấp','Quay giòn da'],'C','Luộc, hấp không dùng thêm dầu mỡ nên hạn chế chất béo.'),
+M('Bữa ăn gia đình có ý nghĩa quan trọng nào đối với các thành viên?',['Tạo cơ hội gắn kết tình cảm và chia sẻ yêu thương','Chỉ để cung cấp năng lượng cho cơ thể','Giúp tiết kiệm tối đa thời gian','Thể hiện sự giàu có của gia đình'],'A','Bữa ăn gia đình là dịp gắn kết tình cảm, chia sẻ yêu thương.'),
+M('Việc cùng nhau chuẩn bị bữa ăn gia đình mang lại lợi ích gì?',['Làm tăng thêm gánh nặng cho người nấu chính','Gắn kết các thành viên và rèn luyện kỹ năng sống','Làm chậm tiến độ công việc trong ngày','Giảm giá trị dinh dưỡng của món ăn'],'B','Cùng chuẩn bị bữa ăn giúp gắn kết và rèn kĩ năng sống.'),
+M('Khi thực hiện chế biến món ăn trong dự án, việc nào cần được thực hiện trước?',['Trang trí món ăn.','Chuẩn bị nguyên liệu và dụng cụ.','Báo cáo kết quả.','Đánh giá sản phẩm.'],'B','Phải chuẩn bị nguyên liệu, dụng cụ trước rồi mới chế biến.'),
+M('Báo cáo kết quả thực hiện dự án cần trình bày nội dung nào sau đây?',['Kết quả thực hiện món ăn và những đánh giá sau khi thực hiện.','Chỉ ghi tên món ăn.','Chỉ ghi giá tiền nguyên liệu.','Chỉ ghi thời gian nấu ăn.'],'A','Báo cáo cần nêu kết quả món ăn và đánh giá sau khi thực hiện.'),
+M('Vì sao khi xây dựng thực đơn cho gia đình cần phối hợp nhiều loại thực phẩm?',['Để món ăn có nhiều màu sắc hơn.','Để cung cấp đầy đủ và cân đối các chất dinh dưỡng.','Để tăng thời gian chế biến.','Để giảm số lượng món ăn.'],'B','Phối hợp nhiều loại để đủ và cân đối dinh dưỡng.'),
+M('Một gia đình có 4 người với mức chi tiêu cho bữa ăn là 200.000 đồng. Khi lựa chọn thực phẩm, cách làm nào phù hợp nhất?',['Chọn thực phẩm đắt tiền nhất.','Chọn thực phẩm theo sở thích, không cần tính giá.','Lựa chọn thực phẩm phù hợp nhu cầu dinh dưỡng và không vượt quá ngân sách.','Chỉ mua một loại thực phẩm để tiết kiệm.'],'C','Cần đủ dinh dưỡng và nằm trong ngân sách.')]},
+{n:'Tự luận',qs:[
+S('Gia đình em mua nhiều thịt và cá để sử dụng trong vài ngày. Em hãy nêu 4 cách bảo quản thịt, cá để giữ thực phẩm tươi ngon và đảm bảo an toàn.','<p>- Phân chia thịt, cá thành từng phần vừa đủ cho mỗi bữa ăn.</p><p>- Bảo quản trong ngăn mát nếu sử dụng trong thời gian ngắn.</p><p>- Bảo quản trong ngăn đông nếu cần để lâu hơn.</p><p>- Đựng thực phẩm trong hộp kín hoặc túi chuyên dụng, tránh để lẫn với thực phẩm đã chế biến.</p>'),
+S('Gia đình em có nhiều cà chua chín, chuối chín và khoai tây. Nếu không sử dụng kịp thời, thực phẩm có thể bị hư hỏng hoặc giảm chất lượng. Em hãy đề xuất 4 biện pháp bảo quản phù hợp với các loại thực phẩm trên.','<p>- Bảo quản cà chua ở nơi thoáng mát, sử dụng sớm khi đã chín.</p><p>- Bảo quản chuối ở nơi khô ráo, thoáng mát và tránh va đập.</p><p>- Để khoai tây ở nơi khô, tối và thoáng khí, tránh ánh sáng trực tiếp.</p><p>- Kiểm tra thực phẩm thường xuyên, loại bỏ những thực phẩm bị hư hỏng và ưu tiên sử dụng thực phẩm chín trước.</p>'),
+S('Vì sao chúng ta cần phải xây dựng một chế độ ăn uống lành mạnh và cân bằng? Hãy nêu 3 việc em có thể làm ngay để thực hiện chế độ ăn uống lành mạnh.','<p>- Cần xây dựng chế độ ăn uống lành mạnh và cân bằng: cung cấp năng lượng và chất dinh dưỡng, phòng ngừa bệnh tật, tăng cường thể chất và tinh thần.</p><p>- 3 việc có thể làm ngay: thêm rau xanh hoặc trái cây vào bữa ăn tiếp theo; giảm đồ uống có đường và đồ ăn vặt chế biến sẵn; ăn đúng bữa và uống đủ nước.</p>'),
+S('Kể tên một phương pháp bảo quản thực phẩm bằng nhiệt độ thấp thường dùng trong gia đình.','<p>Phương pháp phổ biến nhất là bảo quản lạnh (hoặc đông lạnh) bằng tủ lạnh.</p><p>- Ngăn mát (khoảng 1°C – 7°C)</p><p>- Ngăn đông (dưới 0°C).</p>'),
+{t:'c',q:'Bạn Hoa xây dựng bữa ăn trưa cho gia đình mình gồm 4 người ăn, bạn ấy cần chuẩn bị số lượng các loại thực phẩm như bảng dưới. Em hãy giúp bạn Hoa tính xem chi phí để mua các loại thực phẩm cho bữa ăn đó là bao nhiêu tiền? (Đề cương để trống số liệu: em tự điền số lượng và giá để luyện cách tính.)'}]}
+]},
+/* ============ TIẾNG ANH ============ */
+{id:'en',name:'Tiếng Anh',ic:'🔤',col:'#7a3fd1',min:60,secs:[]}
+];
+/* ---- English data ---- */
+(function(){
+const L='Choose the word whose underlined part is pronounced differently from the others.';
+const P=(o,a,e)=>M(L,o,a,e);
+const ST='Choose the word whose stress pattern is different from the others.';
+const Z=(o,a,e)=>M(ST,o,a,e);
+const en=D[3];
+en.secs.push({n:'A.I Pronunciation',qs:[
+P(['adv<u>i</u>ce','pr<u>i</u>ce','dec<u>i</u>de','pol<u>i</u>ce'],'D','police /pəˈliːs/: i đọc /iː/. Các từ còn lại i đọc /aɪ/.'),
+P(['w<u>ea</u>ther','sp<u>ea</u>k','b<u>ea</u>ch','<u>ea</u>sy'],'A','weather /ˈweðər/: ea đọc /e/. Các từ còn lại ea đọc /iː/.'),
+P(['<u>i</u>deal','d<u>i</u>fferent','creat<u>i</u>ve','k<u>i</u>ck'],'A','ideal /aɪˈdiːəl/: i đọc /aɪ/. Các từ còn lại i đọc /ɪ/.'),
+P(['br<u>ea</u>k','m<u>ea</u>n','rep<u>ea</u>t','p<u>ea</u>ceful'],'A','break /breɪk/: ea đọc /eɪ/. Các từ còn lại ea đọc /iː/.'),
+P(['gui<u>d</u>e','mo<u>d</u>ern','e<u>d</u>ucate','calen<u>d</u>ar'],'C','educate /ˈedʒukeɪt/: d đọc /dʒ/. Các từ còn lại d đọc /d/.'),
+P(['<u>t</u>alkative','roos<u>t</u>er','furni<u>t</u>ure','fes<u>t</u>ival'],'C','furniture /ˈfɜːnɪtʃə/: t đọc /tʃ/. Các từ còn lại t đọc /t/.'),
+P(['holi<u>d</u>ay','<u>d</u>esert','won<u>d</u>er','plas<u>t</u>er'],'D','plaster: t đọc /t/. Các từ còn lại có âm /d/.'),
+P(['<u>s</u>ea','<u>s</u>ugar','<u>s</u>and','<u>s</u>uch'],'B','sugar /ˈʃʊɡər/: s đọc /ʃ/. Các từ còn lại s đọc /s/.'),
+P(['<u>c</u>ity','offi<u>c</u>e','deli<u>c</u>ious','ni<u>c</u>e'],'C','delicious /dɪˈlɪʃəs/: c đọc /ʃ/. Các từ còn lại c đọc /s/.'),
+P(['plea<u>s</u>e','<u>s</u>ome','<u>s</u>ister','<u>s</u>ee'],'A','please /pliːz/: s đọc /z/. Các từ còn lại s đọc /s/.')]});
+en.secs.push({n:'A.II Stress',qs:[
+Z(['plaster','pagoda','neighbour','mountain'],'B','pagoda nhấn âm 2 (pəˈɡəʊdə). Các từ còn lại nhấn âm 1.'),
+Z(['confident','curious','excited','active'],'C','excited nhấn âm 2 (ɪkˈsaɪtɪd). Các từ còn lại nhấn âm 1.'),
+Z(['village','landscape','backpack','amazing'],'D','amazing nhấn âm 2 (əˈmeɪzɪŋ). Các từ còn lại nhấn âm 1.'),
+Z(['waterfall','natural','remember','scenery'],'C','remember nhấn âm 2 (rɪˈmembər). Các từ còn lại nhấn âm 1.'),
+Z(['suncream','present','season','creative'],'D','creative nhấn âm 2 (kriˈeɪtɪv). Các từ còn lại nhấn âm 1.'),
+Z(['suburb','excited','peaceful','neighbourhood'],'B','excited nhấn âm 2. Các từ còn lại nhấn âm 1.'),
+Z(['balloon','flower','calendar','colourful'],'A','balloon nhấn âm 2 (bəˈluːn). Các từ còn lại nhấn âm 1.'),
+Z(['firework','delicious','traditional','pagoda'],'A','firework nhấn âm 1. Các từ còn lại nhấn âm 2.'),
+Z(['famous','natural','wonder','creative'],'D','creative nhấn âm 2. Các từ còn lại nhấn âm 1.'),
+Z(['furniture','laughter','envelope','behave'],'D','behave nhấn âm 2 (bɪˈheɪv). Các từ còn lại nhấn âm 1.')]});
+const W=(q,a,e)=>F('Word form: '+q,a,e);
+en.secs.push({n:'B. Word form',qs:[
+W('There are many tall ______ in my neighbourhood. (BUILD)','buildings','Sau "many tall" cần danh từ số nhiều: buildings.'),
+W('Living in the countryside is very ______ because there is little traffic. (PEACE)','peaceful','Sau "very" (sau động từ to be) cần tính từ: peaceful.'),
+W('Ho Chi Minh City is much ______ than my hometown. (NOISE)','noisier','So sánh hơn của tính từ ngắn noisy: noisier (y → ier).'),
+W('My new neighbours are very ______ and helpful. (FRIEND)','friendly','Cần tính từ song song với "helpful": friendly.'),
+W('The air in this industrial area is heavily ______. (POLLUTE)','polluted','Bị động, cần tính từ: polluted (bị ô nhiễm).'),
+W('Ha Long Bay is famous for its ______ islands and caves. (BEAUTY)','beautiful','Trước danh từ cần tính từ: beautiful.'),
+W('You must be ______ when you climb up that high mountain. (CARE)','careful','Sau "be" cần tính từ: careful.'),
+W('Phu Quoc Island is a ______ place for a summer holiday. (WONDER)','wonderful','Trước danh từ "place" cần tính từ: wonderful.'),
+W('Many ______ visit Mui Ne every year to see the sand dunes. (TOUR)','tourists','Sau "Many" cần danh từ chỉ người, số nhiều: tourists.'),
+W('It is ______ to go hiking alone in the forest without a guide. (DANGER)','dangerous','Sau "It is" cần tính từ: dangerous.'),
+W('People often ______ their houses with peach blossoms and kumquat trees before Tet. (DECORATION)','decorate','Sau "often" cần động từ nguyên mẫu: decorate.'),
+W('Watching fireworks on New Year\'s Eve is very ______. (EXCITE)','exciting','Tính từ -ing chỉ tính chất của sự việc: exciting.'),
+W('Children are always happy to receive ______ money from their grandparents. (LUCK)','lucky','Trước danh từ "money" cần tính từ: lucky (lucky money = tiền lì xì).'),
+W('During Tet, people visit their ______ and friends to wish them a Happy New Year. (RELATE)','relatives','Sau "their" cần danh từ số nhiều, song song với "friends": relatives.'),
+W('Tet is a time for family ______ and special traditional food. (GATHER)','gathering','"family gathering" = sum họp gia đình.')]});
+const G=(q,o,a,e)=>M(q,o,a,e);
+en.secs.push({n:'C. Grammar & vocabulary',qs:[
+G('______ the second turning on the right and then go straight.',['Cross','Get','Turn','Take'],'D','"Take the second turning on the right" = rẽ vào lối rẽ thứ hai bên phải.'),
+G('There are many famous paintings in this ______.',['supermarket','art gallery','memorial','cathedral'],'B','Tranh nổi tiếng thường ở phòng trưng bày nghệ thuật (art gallery).'),
+G('The park near my house is ______ than the central park.',['big','bigger','more big','more bigger'],'B','So sánh hơn của tính từ ngắn: bigger than.'),
+G('Living in a city is ______ convenient than living in the countryside.',['a lot','much','more','many'],'C','Tính từ dài convenient: more convenient than.'),
+G('The city is always crowded and ______. I don\'t like it.',['noisy','quiet','peaceful','convenient'],'A','"I don\'t like it" nên cần nghĩa tiêu cực, cùng nhóm với crowded: noisy (ồn ào).'),
+G('The express train leaves the ______ at 9 o’clock.',['railway station','workshop','post office','shopping centre'],'A','Tàu khởi hành từ ga (railway station).'),
+G('The temples here are ______ those in my hometown.',['more older','old than','older than','older'],'C','So sánh hơn: older than.'),
+G('Is Vung Tau Beach ______ Long Son Beach?',['prettier than','more pretty than','more prettier than','prettyer than'],'A','pretty (2 âm tiết, tận cùng y) → prettier than.'),
+G('At night, the streets look ______ with colourful lights.',['more wonderfully','wonderfully','wonderful','wonder'],'C','Sau "look" (liên động từ) dùng tính từ: wonderful.'),
+G('This square is about 7,500 m². That square is about 7,000 m².',['This square is smaller than that one.','That square is bigger than this square.','That square is big than this square.','This square is bigger than that one.'],'D','7,500 > 7,000 nên "This square is bigger than that one." Ý A, B nói ngược; ý C sai cấu trúc (big than).'),
+G('Phu Quoc Island is one of the natural ______ of Vietnam.',['places','wonders','rivers','waterfalls'],'B','"natural wonders" = kì quan thiên nhiên.'),
+G('A ______ bag is very useful when you go camping overnight.',['sleep','slept','sleeping','sleepy'],'C','"sleeping bag" = túi ngủ.'),
+G('You must ______ your vehicle in this area.',['parks','to park','parking','park'],'D','Sau must dùng động từ nguyên mẫu không "to": park.'),
+G('My classmates are very tired after ______ day of fun.',['a','an','some','many'],'A','"day" là danh từ đếm được số ít, bắt đầu bằng phụ âm: a day.'),
+G('One of my hands hurts. I need to put ______.',['suncream','a plaster','a compass','a backpack'],'B','Tay đau, cần dán băng cá nhân: a plaster.'),
+G('A ______ is a large area of land with very little water.',['beach','lake','cave','desert'],'D','Desert (sa mạc) là vùng đất rộng, rất ít nước.'),
+G('______ items of hand luggage can I take on the plane?',['How much','How many','How far','How often'],'B','items đếm được số nhiều: How many.'),
+G('You ______ park your vehicle in this area. You ______ drive to the parking lots.',['mustn’t - mustn’t','must - must','mustn’t - must','must - mustn’t'],'C','Không được đỗ ở đây (mustn’t park), phải lái đến bãi đỗ (must drive).'),
+G('Our backpacks are too heavy. We should only bring ______ things.',['unnecessary','heavy','useless','necessary'],'D','Ba lô nặng nên chỉ nên mang đồ cần thiết: necessary.'),
+G('At the national park, visitors ______ feed the animals or leave ______ rubbish.',['must – many','mustn\'t – any','must – much','mustn\'t – a few'],'B','Điều cấm: mustn\'t. "any" dùng trong câu phủ định với danh từ không đếm được (rubbish).'),
+G('My grandma will cook banh chung, a special ______ for Tet.',['flower','meal','food','fruit'],'C','Bánh chưng là món ăn đặc biệt (special food) ngày Tết.'),
+G('In Viet Nam, Tet is a good time for family ______.',['saying','preparing','gathering','singing'],'C','"family gathering" = sum họp gia đình.'),
+G('You should ______ a wish at Tet.',['make','making','to make','makes'],'A','Sau should dùng động từ nguyên mẫu: make a wish.'),
+G('The money given to children in red envelopes during Lunar New Year is called ______.',['homework','lucky money','housework','decorations'],'B','Tiền trong phong bao đỏ là lucky money (tiền lì xì).'),
+G('People often buy peach blossoms or kumquat trees to ______ their houses during Tet.',['celebrate','decorate','visit','wish'],'B','Mua hoa đào, quất để trang trí nhà: decorate.'),
+G('Can you get me ______ hot water, please?',['any','some','much','many'],'B','Câu đề nghị, lời mời dùng some.'),
+G('There are ______ oranges in the fridge, but there isn’t ______ meat left.',['any - any','some - some','some - any','any – some'],'C','Câu khẳng định dùng some; câu phủ định dùng any.'),
+G('You ______ ask other people for lucky money. It ______ very polite.',['shouldn’t - is','should - is','shouldn’t - isn’t','should - isn’t'],'C','Xin lì xì là không lịch sự: shouldn’t ask, isn’t polite.'),
+G('Do you have ______ special food for New Year\'s Day?',['many','few','a little','any'],'D','Câu hỏi dùng any.'),
+G('We ______ our hands before every meal.',['should always wash','always should wash','should wash always','never should wash'],'A','Trạng từ tần suất đứng sau should, trước động từ chính: should always wash.'),
+G('Closest in meaning: The streets in this area are very <b>noisy</b>.',['small','loud','huge','narrow'],'B','noisy (ồn ào) gần nghĩa với loud.'),
+G('Closest in meaning: We sit on the beach and look at the beautiful <b>scenery</b>.',['weather','area','landscape','activity'],'C','scenery (phong cảnh) gần nghĩa với landscape.'),
+G('Closest in meaning: Children are very <b>excited</b> about Tet because they can receive lucky money.',['happy','tired','bored','worried'],'A','excited (hào hứng) gần nghĩa với happy.'),
+G('Opposite in meaning: The food in the village market is very <b>cheap</b> and fresh.',['expensive','delicious','dirty','modern'],'A','cheap (rẻ) trái nghĩa với expensive (đắt).'),
+G('Opposite in meaning: This beautiful cave is a <b>natural</b> wonder of our country.',['amazing','special','dangerous','man-made'],'D','natural (tự nhiên) trái nghĩa với man-made (nhân tạo).')]});
+const CV='Choose the best answer to complete the conversation.';
+en.secs.push({n:'D. Communication',qs:[
+M('<b>Nick:</b> Excuse me. How do I get to the supermarket from here?<br><b>Vy:</b> ______',['My neighbourhood is quiet and peaceful.','I bought some apples yesterday morning.','Go straight along this street. It’s next to the post office.','We have English on Monday and Thursday.'],'C','Câu hỏi hỏi đường nên đáp bằng chỉ đường.'),
+M('<b>Phuc:</b> Excuse me. Where’s the nearest convenience store, please?<br><b>Hoa:</b> ______',['Convenience stores are open late at night in this neighbourhood.','My brother often goes to the convenience store to buy milk.','Go out of the school gate, turn left, and walk past the pagoda. It’s next to the bakery.','Let’s go to the convenience store after we finish our homework.'],'C','Hỏi vị trí cửa hàng tiện lợi nên đáp bằng chỉ đường.'),
+M('<b>Lan:</b> ______<br><b>Mai:</b> Great idea! I love taking photos of the mountains there.',['Let’s visit Ba Vi National Park this Sunday!','Ba Vi National Park is very large and green.','I went to Ba Vi National Park with my family last year.','How many tourists visit Ba Vi National Park every month?'],'A','Mai trả lời "Great idea!" nên Lan vừa đưa ra lời đề nghị: Let’s visit…'),
+M('<b>Nam:</b> How about going on a picnic at Tuan Chau Island this weekend?<br><b>Phong:</b> ______<br><b>Nam:</b> Sounds good! Let’s meet at the school gate at 7:30 a.m.',['Tuan Chau Island has many beautiful beaches and hotels.','Yes, I’d love to. What time can we meet?','I usually go on a picnic with my classmates in the autumn.','No, thank you. I’m doing my English homework right now.'],'B','Phong đồng ý và hỏi giờ gặp, hợp với câu sau của Nam.'),
+M('<b>Lan:</b> ______<br><b>Grandma:</b> Thank you, my dear! Wishing you a happy year and good study results!',['Grandma, should we clean the house before Tet?','Happy New Year, Grandma! I wish you a long life and good health!','I get a lot of lucky money from my relatives at Tet.','Let’s visit our grandparents on the first day of Tet.'],'B','Bà cảm ơn và chúc lại nên Lan vừa chúc Tết bà.')]});
+en.secs.push({n:'D. Signs & notices',qs:[
+M('<div class="sign">⚠️🚗〰️</div><p>Look at the sign (tam giác đỏ: ô tô trượt trên đường ngoằn ngoèo). What does it mean?</p>',['You can drive as fast as you can.','Be aware of careless drivers.','You cannot drive on this road.','Slippery road is ahead.'],'D','Biển hình ô tô với vệt trượt cong báo "đường trơn phía trước".'),
+M('<div class="sign">🚮</div><p>Look at the sign (người bỏ rác vào thùng). What does it mean?</p>',['We must put rubbish in the bin.','Littering is permitted here.','We must not use recycle bins.','Dust bins can be found everywhere.'],'A','Biển người bỏ rác vào thùng nghĩa là phải bỏ rác vào thùng.'),
+M('<div class="sign">⚠️🦌</div><p>Look at the sign (tam giác vàng: con nai nhảy). What does it mean?</p>',['Animals are allowed to cross here.','People can hunt animals in this area.','Watch out for wildlife crossing.','People must not cross the road.'],'C','Biển tam giác có hình con thú báo "chú ý động vật hoang dã băng qua đường".'),
+M('<div class="notice">Parking is free for the first two hours, then charges apply.</div><p>Look at the notice. What does it mean?</p>',['You must always pay for parking.','You can park for free for two hours but must pay after that.','Parking is free after two hours.','Parking is always free, no matter how long you stay.'],'B','"free for the first two hours, then charges apply" = miễn phí 2 giờ đầu, sau đó phải trả phí.'),
+M('<div class="notice">Do not touch or give food to the animals.<br>They are dangerous.</div><p>Look at the notice. What does it mean?</p>',['Feeding the animals is encouraged for safety.','Touching the animals can be fun to you.','Animals are safe to pet if you have food.','Avoid contact and feeding as they may be dangerous.'],'D','Biển cấm chạm và cho thú ăn vì chúng nguy hiểm.')]});
+const R=(q,a,e)=>F('Rearrange the words: '+q,a,e);
+en.secs.push({n:'E. Writing',qs:[
+R('wider / this / street / one / than / is / that',['this street is wider than that one'],'So sánh hơn: This street is wider than that one.'),
+R('milk / there / any / the / isn’t / fridge / in',['there isn\'t any milk in the fridge','there isnt any milk in the fridge'],'There isn’t any milk in the fridge. (phủ định dùng any)'),
+R('class / use / in / mobile phones / the / students / mustn’t',['students mustn\'t use mobile phones in the class','students mustnt use mobile phones in the class'],'Students mustn’t use mobile phones in the class. (mustn’t = cấm)'),
+R('should / well / Tet / behave / at / children',['children should behave well at tet','at tet children should behave well'],'Children should behave well at Tet.'),
+R('decorate / some / our / to / new / needs / my / house / mother / pictures',['my mother needs some new pictures to decorate our house'],'My mother needs some new pictures to decorate our house.'),
+F('Write complete sentences: The buildings / your city / modern / those / my city.',['the buildings in your city are more modern than those in my city'],'The buildings in your city are more modern than those in my city.'),
+F('Write complete sentences: The / food / here / better / other places.',['the food here is better than other places','the food here is better than in other places'],'The food here is better than other places. (better là so sánh hơn của good)'),
+F('Write complete sentences: How many / books / there / your bag?',['how many books are there in your bag'],'How many books are there in your bag?'),
+F('Write complete sentences: You / must / not / take photos / this museum.',['you must not take photos in this museum','you mustn\'t take photos in this museum'],'You must not take photos in this museum.'),
+F('Write complete sentences: We / should / arrive / the airport / two hours / before / flight.',['we should arrive at the airport two hours before the flight'],'We should arrive at the airport two hours before the flight.'),
+F('Complete the second sentence: My neighbourhood is quieter than yours. → Your neighbourhood ______',['is noisier than mine','is noisier than my neighbourhood'],'Your neighbourhood is noisier than mine. (quiet ↔ noisy)'),
+F('The office block has 33 floors. The shopping mall has 15 floors. (higher)',['the office block is higher than the shopping mall'],'The office block is higher than the shopping mall.'),
+F('Don’t drop litter at public places. → You mustn’t ______',['drop litter at public places'],'You mustn’t drop litter at public places.'),
+F('We don’t have much time before our train leaves. (little) → We ______',['have little time before our train leaves'],'We have little time before our train leaves.'),
+F('Getting up early is good for your health. → You should ______',['get up early'],'You should get up early. (Có thể thêm: because it is good for your health)')]});
+})();
+
+/* ================= APP ================= */
+const $=s=>document.querySelector(s);
+const st={s:0,mode:'rev',sec:0,A:{},R:{},test:null};
+const norm=x=>(x||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/[’‘`]/g,"'").replace(/[^a-z0-9' ]/g,' ').replace(/\s+/g,' ').trim();
+const L4='ABCD';
+const sub=()=>D[st.s];
+const key=(si,i)=>st.s+'-'+si+'-'+i;
+function allQs(){const r=[];sub().secs.forEach((sc,si)=>sc.qs.forEach((q,i)=>r.push([si,i,q])));return r}
+function scoreQ(q,k){const a=st.A[k];
+ if(q.t==='m')return[a===q.a?1:0,1];
+ if(q.t==='t'){let g=0;q.s.forEach((x,j)=>{if(a&&a[j]===x[1])g++});return[g,q.s.length]}
+ if(q.t==='f')return[a&&q.a.some(z=>norm(z)===norm(a))?1:0,1];
+ return[0,0]}
+function revealed(q,k,j){if(st.mode==='test')return st.test&&st.test.done;
+ if(q.t==='t')return !!st.R[k+'.'+j];return !!st.R[k]}
+function card(q,si,i,num){const k=key(si,i),a=st.A[k],lock=st.mode==='test'&&st.test&&st.test.done;
+ let h='<div class="card" id="c'+k.replace(/-/g,'_')+'" data-k="'+k+'" data-si="'+si+'" data-i="'+i+'"><p class="q"><small>Câu '+num+'.</small>'+(q.t==='m'&&q.q.startsWith('<')?'</p><div>'+q.q+'</div>':q.q+'</p>');
+ if(q.t==='m'){const rv=revealed(q,k);
+  h+=q.o.map((o,x)=>{let c='opt';if(rv){if(x===q.a)c+=' ok';else if(x===a)c+=' no'}else if(x===a)c+=' sel';
+   return '<button class="'+c+'" data-act="m" data-v="'+x+'"'+(rv?' disabled':'')+'><b>'+L4[x]+'.</b><span>'+o+'</span></button>'}).join('');
+  if(rv){if(a===undefined)h+='<div class="fb nt"><p><b>Chưa trả lời.</b> Đáp án đúng: '+L4[q.a]+'. '+q.o[q.a]+'</p><p>'+q.e+'</p></div>';
+   else if(a===q.a)h+='<div class="fb ok"><p><b>✅ Chính xác!</b></p><p>'+q.e+'</p></div>';
+   else h+='<div class="fb no"><p><b>❌ Chưa đúng.</b> Bạn chọn '+L4[a]+'. '+q.o[a]+'</p><p>Đáp án đúng là <b>'+L4[q.a]+'. '+q.o[q.a]+'</b></p><p>Giải thích: '+q.e+'</p></div>'}}
+ if(q.t==='t'){q.s.forEach((x,j)=>{const rv=revealed(q,k,j),v=a&&a[j],cor=x[1]==='Đ';
+   const b=(val,lab)=>{let c='';if(rv){if(val===cor)c='ok';else if(v===val)c='no'}else if(v===val)c='sel';return '<button class="'+c+'" data-act="t" data-j="'+j+'" data-v="'+val+'"'+(rv?' disabled':'')+'>'+lab+'</button>'};
+   h+='<div class="st"><div>'+L4[j].toLowerCase()+') '+x[0]+'</div><div class="yn">'+b(true,'Đúng')+b(false,'Sai')+'</div>';
+   if(rv){if(v===undefined)h+='<div class="fb nt"><p><b>Chưa trả lời.</b> Đáp án: '+x[1]+'. '+x[2]+'</p></div>';
+    else if(v===cor)h+='<div class="fb ok"><p><b>✅ Chính xác!</b> '+x[2]+'</p></div>';
+    else h+='<div class="fb no"><p><b>❌ Chưa đúng.</b> Bạn chọn '+(v?'Đúng':'Sai')+' nhưng đáp án là <b>'+(cor?'Đúng':'Sai')+'</b>.</p><p>'+x[2]+'</p></div>'}
+   h+='</div>'})}
+ if(q.t==='f'){const rv=revealed(q,k);
+  h+='<input type="text" data-act="fi" value="'+(a||'').replace(/"/g,'&quot;')+'" placeholder="Nhập câu trả lời của em"'+(rv?' disabled':'')+' autocomplete="off">';
+  if(st.mode!=='test'&&!rv)h+='<button class="btn" data-act="chk">Kiểm tra</button>';
+  if(rv){const ok=a&&q.a.some(z=>norm(z)===norm(a));
+   h+=ok?'<div class="fb ok"><p><b>✅ Chính xác!</b></p><p>'+q.e+'</p></div>':'<div class="fb no"><p><b>❌ '+(a?'Chưa khớp đáp án.':'Chưa trả lời.')+'</b>'+(a?' Bạn viết: “'+a.replace(/</g,'&lt;')+'”':'')+'</p><p>Đáp án mẫu: <b>'+q.e+'</b></p><p>Lưu ý: nếu câu của em đúng nghĩa nhưng khác cách viết, hãy so sánh lại với đáp án mẫu.</p></div>'}}
+ if(q.t==='e'){const rv=revealed(q,k);
+  h+='<textarea data-act="fi" placeholder="Em viết câu trả lời ở đây (không tính điểm tự động)"'+(rv?' disabled':'')+'>'+(a||'').replace(/</g,'&lt;')+'</textarea>';
+  if(st.mode!=='test'&&!rv)h+='<button class="btn alt" data-act="chk">Xem đáp án / gợi ý</button>';
+  if(rv)h+='<div class="fb nt"><p><b>📝 Đáp án / gợi ý trả lời (tự đối chiếu):</b></p>'+q.m+'</div>'}
+ if(q.t==='c'){h+='<table class="cal"><tr><th>Thực phẩm</th><th>Số lượng (kg)</th><th>Giá 1 kg (đồng)</th><th>Thành tiền</th></tr>'+['Gạo','Tôm','Rau củ','Thịt heo'].map((n,x)=>'<tr><td>'+n+'</td><td><input type="number" min="0" step="0.1" data-act="cal" data-r="'+x+'" data-f="q"></td><td><input type="number" min="0" step="1000" data-act="cal" data-r="'+x+'" data-f="p"></td><td id="cs'+x+'">0</td></tr>').join('')+'</table><p><b>Tổng chi phí: <span id="ct">0</span> đồng</b></p><div class="fb nt"><p>Cách tính: Thành tiền = Số lượng (kg) × Giá 1 kg. Tổng chi phí = tổng thành tiền của 4 loại thực phẩm. Chi phí phải phù hợp ngân sách của gia đình.</p></div>'}
+ return h+'</div>'}
+function renderTabs(){$('#tabs').innerHTML=D.map((d,x)=>'<button class="'+(x===st.s?'on':'')+'" data-tab="'+x+'" style="'+(x===st.s?'background:'+d.col+';border-color:'+d.col:'')+'"><span class="ic">'+d.ic+'</span>'+d.name+'</button>').join('');
+ document.documentElement.style.setProperty('--c',sub().col);document.documentElement.style.setProperty('--cl',sub().col+'22');
+ $('#seg').innerHTML='<button data-mode="rev" class="'+(st.mode==='rev'?'on':'')+'">📖 Ôn tập</button><button data-mode="test" class="'+(st.mode==='test'?'on':'')+'">⏱ Kiểm tra</button>'}
+function count(){let n=0,sc=0;allQs().forEach(([a,b,q])=>{if(q.t==='m'||q.t==='f')n++;else if(q.t==='t')n+=q.s.length;else return});return n}
+function renderReview(){const d=sub();let h='<div class="chips">'+d.secs.map((s,x)=>'<button data-sec="'+x+'" class="'+(x===st.sec?'on':'')+'">'+s.n+'</button>').join('')+'</div>';
+ const sc=d.secs[st.sec];let g=0,t=0;
+ sc.qs.forEach((q,i)=>{const k=key(st.sec,i);if(q.t==='m'||q.t==='f'){if(st.R[k]||st.A[k]!==undefined&&q.t==='m'){t++;g+=scoreQ(q,k)[0]}}else if(q.t==='t'){q.s.forEach((x,j)=>{if(st.R[k+'.'+j]){t++;if(st.A[k][j]===x[1])g++}})}});
+ h+='<p style="color:var(--mute);font-size:.88rem;margin:0 0 8px">'+sc.qs.length+' câu · đã chấm: '+g+'/'+t+' đúng. Chọn đáp án để xem giải thích ngay.</p>';
+ h+=sc.qs.map((q,i)=>card(q,st.sec,i,i+1)).join('');
+ const nx=st.sec<d.secs.length-1;h+='<div style="display:flex;gap:8px"><button class="btn alt" data-act="resetsec">Làm lại phần này</button>'+(nx?'<button class="btn" data-act="nextsec">Phần tiếp theo ›</button>':'')+'</div>';
+ $('#main').innerHTML=h}
+function fmt(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+function renderTest(){const d=sub(),tt=st.test;
+ if(!tt){let sc=0;allQs().forEach(([a,b,q])=>{if(q.t==='m'||q.t==='f')sc++;else if(q.t==='t')sc+=q.s.length});
+  $('#main').innerHTML='<div class="card start"><h2>Kiểm tra: '+d.name+'</h2><ul><li>Thời gian làm bài: <b>'+d.min+' phút</b> (đếm ngược, tự động nộp khi hết giờ)</li><li>Gồm toàn bộ câu hỏi trong đề cương: <b>'+allQs().length+' câu</b> ('+sc+' ý chấm điểm tự động, thang 10)</li><li>Câu tự luận không chấm tự động: sau khi nộp em sẽ xem đáp án mẫu để tự đối chiếu</li><li>Nộp bài xong sẽ có giải thích cho từng câu, kể cả câu sai</li></ul><button class="btn" data-act="start" style="font-size:1.05rem;padding:12px 22px">Bắt đầu làm bài</button></div>';return}
+ let h='';
+ if(!tt.done)h+='<div class="bar" id="bar"><span class="tm" id="tm">'+fmt(tt.left)+'</span><span class="sp" id="dn"></span><button class="btn" data-act="submit">Nộp bài</button></div>';
+ else{let g=0,t=0;allQs().forEach(([a,b,q])=>{const r=scoreQ(q,key(a,b));g+=r[0];t+=r[1]});const p=t?Math.round(g/t*100)/10:0;
+  h+='<div class="card score"><div>Kết quả bài kiểm tra '+d.name+'</div><div class="n">'+p.toFixed(1).replace('.',',')+'/10</div><div>Đúng '+g+'/'+t+' ý chấm điểm · '+(tt.auto?'Hết giờ, bài đã tự nộp':'Thời gian làm: '+fmt(tt.used))+'</div><div class="prog"><i style="width:'+(t?g/t*100:0)+'%"></i></div><p>'+(p>=8?'Rất tốt! Em nắm bài chắc rồi.':p>=5?'Khá ổn. Xem lại các câu sai bên dưới để hoàn thiện nhé.':'Cần ôn thêm. Đọc kĩ giải thích từng câu sai rồi làm lại.')+'</p><button class="btn" data-act="again">Làm lại</button> <button class="btn alt" data-act="gorev">Về ôn tập</button> <button class="btn alt" data-act="wrong">'+(tt.onlyWrong?'Xem tất cả câu':'Chỉ xem câu sai')+'</button></div>'}
+ d.secs.forEach((s,si)=>{let part='';s.qs.forEach((q,i)=>{const k=key(si,i);if(tt.done&&tt.onlyWrong){const r=scoreQ(q,k);if(r[1]===0||r[0]===r[1])return}part+=card(q,si,i,i+1)});if(part)h+='<h3 style="margin:14px 2px 8px">'+s.n+'</h3>'+part});
+ $('#main').innerHTML=h;if(!tt.done)upd()}
+function upd(){const tt=st.test;if(!tt||tt.done)return;const e=$('#tm');if(!e)return;e.textContent=fmt(tt.left);$('#bar').classList.toggle('low',tt.left<=300);let n=0,tot=0;allQs().forEach(([a,b,q])=>{const v=st.A[key(a,b)];if(q.t==='m'){tot++;if(v!==undefined)n++}else if(q.t==='f'||q.t==='e'){tot++;if(v)n++}else if(q.t==='t'){tot++;if(v&&v.some(z=>z!==undefined))n++}});$('#dn').textContent='Đã làm '+n+'/'+tot+' câu'}
+let timer=null;
+function startTimer(){clearInterval(timer);timer=setInterval(()=>{const tt=st.test;if(!tt||tt.done){clearInterval(timer);return}tt.left=Math.max(0,Math.round((tt.end-Date.now())/1000));upd();if(tt.left<=0)finish(true)},500)}
+function finish(auto){const tt=st.test;if(!tt||tt.done)return;clearInterval(timer);tt.done=true;tt.auto=!!auto;tt.used=Math.min(sub().min*60,Math.round((Date.now()-tt.t0)/1000));render();window.scrollTo(0,0)}
+function render(){renderTabs();if(st.mode==='rev')renderReview();else renderTest()}
+function reset(){st.A={};st.R={};st.test=null;st.sec=0;clearInterval(timer)}
+function rerenderCard(el){const si=+el.dataset.si,i=+el.dataset.i,q=sub().secs[si].qs[i];const tmp=document.createElement('div');tmp.innerHTML=card(q,si,i,i+1);el.replaceWith(tmp.firstChild)}
+document.addEventListener('click',e=>{
+ const tb=e.target.closest('[data-tab]');if(tb){const x=+tb.dataset.tab;if(st.mode==='test'&&st.test&&!st.test.done&&!confirm('Đang làm bài kiểm tra. Rời đi sẽ mất bài làm. Vẫn chuyển môn?'))return;if(x!==st.s){st.s=x;reset();st.mode='rev'}render();window.scrollTo(0,0);return}
+ const md=e.target.closest('[data-mode]');if(md){const m=md.dataset.mode;if(m===st.mode)return;if(st.test&&!st.test.done&&!confirm('Đang làm bài kiểm tra. Rời đi sẽ mất bài làm. Vẫn chuyển?'))return;clearInterval(timer);st.mode=m;st.A={};st.R={};st.test=null;render();return}
+ const sc=e.target.closest('[data-sec]');if(sc){st.sec=+sc.dataset.sec;render();window.scrollTo(0,0);return}
+ const b=e.target.closest('[data-act]');if(!b||b.tagName==='INPUT'||b.tagName==='TEXTAREA')return;const act=b.dataset.act;
+ if(act==='start'){const d=sub();st.A={};st.R={};st.test={t0:Date.now(),end:Date.now()+d.min*60000,left:d.min*60,done:false};render();startTimer();window.scrollTo(0,0);return}
+ if(act==='submit'){if(confirm('Nộp bài ngay bây giờ?'))finish(false);return}
+ if(act==='again'||act==='gorev'){const m=act==='gorev'?'rev':'test';st.A={};st.R={};st.test=null;st.mode=m;render();window.scrollTo(0,0);return}
+ if(act==='wrong'){st.test.onlyWrong=!st.test.onlyWrong;render();return}
+ if(act==='resetsec'){sub().secs[st.sec].qs.forEach((q,i)=>{const k=key(st.sec,i);delete st.A[k];delete st.R[k];for(let j=0;j<4;j++)delete st.R[k+'.'+j]});render();window.scrollTo(0,0);return}
+ if(act==='nextsec'){st.sec++;render();window.scrollTo(0,0);return}
+ const el=b.closest('.card[data-k]');if(!el)return;const k=el.dataset.k;
+ if(act==='m'){st.A[k]=+b.dataset.v;if(st.mode==='rev')st.R[k]=true;rerenderCard(el);if(st.mode==='test')upd();else{const c=$('#main p[style]');}}
+ if(act==='t'){const j=+b.dataset.j;st.A[k]=st.A[k]||[];st.A[k][j]=b.dataset.v==='true';if(st.mode==='rev')st.R[k+'.'+j]=true;rerenderCard(el);if(st.mode==='test')upd()}
+ if(act==='chk'){const inp=el.querySelector('[data-act=fi]');st.A[k]=inp?inp.value:'';st.R[k]=true;rerenderCard(el)}
+});
+document.addEventListener('input',e=>{const x=e.target;if(x.dataset.act==='fi'){const el=x.closest('.card');st.A[el.dataset.k]=x.value;if(st.mode==='test')upd()}
+ if(x.dataset.act==='cal'){const tb=x.closest('table');let tot=0;for(let r=0;r<4;r++){const q=+tb.querySelector('[data-r="'+r+'"][data-f="q"]').value||0,p=+tb.querySelector('[data-r="'+r+'"][data-f="p"]').value||0;document.getElementById('cs'+r).textContent=(q*p).toLocaleString('vi-VN');tot+=q*p}document.getElementById('ct').textContent=tot.toLocaleString('vi-VN')}});
+render();
+</script>
+</body>
+</html>
